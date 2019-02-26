@@ -124,7 +124,7 @@ The `ServerAuthUserCallback` is sent when response from Okay mobile application 
     "signature": "callback signature"
 }
 ```
-The `authResult` has the same structure as in [ServerAuthCheckUserResponse](#Check-Authentication-Authorization-Status)
+The `authResult` has the same structure as in [ServerAuthCheckUserResponse](#Check-Authentication-Authorization-Status).
 
 ### Unlink User Callback
 When an end user removes your service from list of connected services at the Okay application the `ServerUnlinkUserCallback` is sent:
