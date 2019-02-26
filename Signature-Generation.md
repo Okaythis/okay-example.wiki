@@ -19,7 +19,7 @@ To create signature concatenate all fields from request, response or callback an
 `BASE64[SHA256(userExternalId | status | type | secret)]`
 
 ### Authentication (Authorization) Callback
-`BASE64[SHA256(userExternalId | sessionExternalId | status | type | data | dataType |secret)]`
+`BASE64[SHA256(userExternalId | sessionExternalId | status | type | data | dataType | secret)]`
 
 ### Unlink User Callback
 `BASE64[SHA256(userExternalId | status | type | secret)]`
