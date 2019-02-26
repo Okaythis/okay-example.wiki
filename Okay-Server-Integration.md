@@ -1,0 +1,137 @@
+To start using the Okay Application your server should be integrated with Okay Server. Your server need to support three types of requests and three types of callbacks. Send a request to link a new user, authenticate them or check authentication status. Listen to three types of callbacks to receive notifications when user accomplished linking, responded to authentication request or removed your service from the list of supporting ones.
+
+### Before you start
+If you use Java to implement you server there is maven repository with all required artifacts. Please follow _Maven Repository_ page to get them.
+
+# Requests
+### Link User
+When a user wants to add your service to the Okay Application you need to send a `ServerLinkUserRequest`:
+```
+POST /gateway/link
+Content-Type: application/json
+{
+    "tenantId": <your tenant id>,
+    "userExternalId": "user unique identifier",
+    "signature": "request signature"
+}
+```
+Navigate to _Signature Generation_ page for signature algorithm.
+
+The Okay server responds with `ServerLinkUserResponse`:
+```
+{
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    }
+    "linkingCode": "unique short-living code",
+    "linkingQrImg": "base64-encoded image of QR code"
+}
+```
+An end user needs the `linkingCode` to accomplish linking.
+
+When you receive response from Okay server check if it was successful using `status` object. All available codes you can find on _Server Response Status Codes_ page.
+
+### Authenticate User (Authorize User Action)
+To authenticate user or authorize user action send `ServerAuthUserRequest`:
+```
+POST /gateway/auth
+Content-Type: application/json
+{
+    "tenantId": <your tenant id>,
+    "userExternalId": "user unique identifier",
+    "type": "authorization type",
+    "authParams": {
+        "guiText": "message that is shown in the Okay application",
+        "guiHeader": "header of the message that is shown in the Okay application"
+    },
+    "signature": "request signature"
+}
+```
+The Okay server responds with `ServerAuthUserResponse`:
+```
+{
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    }
+    "sessionExternalId": "unique session identifier"
+}
+```
+`sessionExternalId` can be used to check status of this request.
+
+### Check Authentication (Authorization) Status
+Once the _ServerAuthUserResponse_ is received send `ServerAuthCheckUserRequest` to check an end user answer:
+```
+POST /gateway/check
+Content-Type: application/json
+{
+    "tenantId": <your tenant id>,
+    "sessionExternalId": "user unique identifier",
+    "type": "authorization type",
+    "authParams": {
+        "guiText": "message that is shown in the Okay application",
+        "guiHeader": "header of the message that is shown in the Okay application"
+    },
+    "signature": "request signature"
+}
+```
+**Note:** check status periodically increasing interval to avoid DoS of the Okay service.
+
+The Okay server responds with `ServerAuthCheckUserResponse`:
+```
+{
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    }
+    "authResult": {
+        "dataType": <result data type code>,
+        "data": "user response"
+    }
+}
+```
+Navigate to _Auth Result Data Types_ page to see all available types.
+
+# Callbacks
+Some actions might take user some time to accomplish. To prevent long lasting requests and overloading the Okay server with enormous amount of _Check Requests_ the Okay server sends callbacks when long lasting action is completed.
+The target URI should be configured at Okay website on _Tenant Settings_ page.
+
+**Note:** every callback ships with `signature` value. Check it to make sure the request is received from Okay server.
+
+### Link User Callback
+When an end user completes linking the Okay server sends `ServerLinkUserCallback`:
+```
+{
+    "type": 101,
+    "userExternalId": "unique user identifier",
+    "signature": "callback signature"
+}
+```
+Check _Callback Types_ page for all available values of `type`.
+
+### Authentication (Authorization) Callback
+The `ServerAuthUserCallback` is sent when response from Okay mobile application is received.
+```
+{
+    "type": 102,
+    "userExternalId": "unique user identifier",
+    "sessionExternalId": "unique session identifier",
+    "authResult": {
+        "dataType": <result data type code>,
+        "data": "user response"
+    },
+    "signature": "callback signature"
+}
+```
+The `authResult` has the same structure as in [ServerAuthCheckUserResponse](#Check-Authentication-(Authorization)-Status)
+
+### Unlink User Callback
+When an end user removes your service from list of connected services at the Okay application the `ServerUnlinkUserCallback` is sent:
+```
+{
+    "type": 103,
+    "userExternalId": "unique user identifier",
+    "signature": "callback signature"
+}
+```
