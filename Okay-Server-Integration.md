@@ -15,7 +15,7 @@ Content-Type: application/json
     "signature": "request signature"
 }
 ```
-Navigate to _Signature Generation_ page for signature algorithm.
+Navigate to [Signature Generation](https://github.com/Okaythis/okay-example/wiki/Signature-Generation) page for signature algorithm.
 
 The Okay server responds with `ServerLinkUserResponse`:
 ```
