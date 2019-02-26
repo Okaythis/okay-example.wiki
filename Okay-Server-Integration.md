@@ -1,11 +1,11 @@
-To start using the Okay Application your server should be integrated with Okay Server. Your server need to support three types of requests and three types of callbacks. Send a request to link a new user, authenticate them or check authentication status. Listen to three types of callbacks to receive notifications when user accomplished linking, responded to authentication request or removed your service from the list of supporting ones.
+To start using the Okay Application your server should be integrated with the Okay Server. Your server need to support three types of requests and three types of callbacks. Send a request to link a new user, authenticate them or check authentication status. Listen to three types of callbacks to receive notifications when user accomplished linking, responded to authentication request or removed your service from the list of supporting ones.
 
 ### Before you start
-If you use Java to implement you server there is maven repository with all required artifacts. Please follow the [Maven Artifacts Repository](https://github.com/Okaythis/okay-example/wiki/Maven-Artifacts-Repository) page to get them.
+If you use Java to implement you server there is the maven repository with all required artifacts. Please follow the [Maven Artifacts Repository](https://github.com/Okaythis/okay-example/wiki/Maven-Artifacts-Repository) page to get them.
 
 # Requests
 ### Link User
-When a user wants to add your service to the Okay Application you need to send a `ServerLinkUserRequest`:
+When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`:
 ```
 POST /gateway/link
 Content-Type: application/json
@@ -17,7 +17,7 @@ Content-Type: application/json
 ```
 Navigate to the [Signature Generation](https://github.com/Okaythis/okay-example/wiki/Signature-Generation) page for signature algorithm.
 
-The Okay server responds with a `ServerLinkUserResponse`:
+The Okay server responds with the `ServerLinkUserResponse`:
 ```
 {
     "status": {
@@ -30,7 +30,7 @@ The Okay server responds with a `ServerLinkUserResponse`:
 ```
 An end user needs the `linkingCode` to accomplish linking.
 
-When you receive response from Okay server check if it was successful using `status` object. All available codes you can find on _Server Response Status Codes_ page.
+When you receive a response from the Okay server check if it was successful using `status` object. All available codes you can find on _Server Response Status Codes_ page.
 
 ### Authenticate User (Authorize User Action)
 To authenticate user or authorize user action send `ServerAuthUserRequest`:
