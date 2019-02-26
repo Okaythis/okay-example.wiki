@@ -94,7 +94,7 @@ The Okay server responds with `ServerAuthCheckUserResponse`:
 Navigate to _Auth Result Data Types_ page to see all available types.
 
 # Callbacks
-Some actions might take user some time to accomplish. To prevent long lasting requests and overloading the Okay server with enormous amount of _Check Requests_ the Okay server sends callbacks when long lasting action is completed.
+Some actions might take user some time to accomplish. To prevent long lasting requests and overloading the Okay server with enormous amount of the [Check Requests](#Check-Authentication-Authorization-Status) the Okay server sends callbacks when long lasting action is completed.
 The target URI should be configured at Okay website on _Tenant Settings_ page.
 
 **Note:** every callback ships with `signature` value. Check it to make sure the request is received from Okay server.
