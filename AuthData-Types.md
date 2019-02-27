@@ -1,4 +1,4 @@
-The following types of responses may come from mobile application:
+The following types of user answers may come from mobile application:
 
 |Code|Value|
 |----|-----|
