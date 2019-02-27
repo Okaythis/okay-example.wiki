@@ -1,4 +1,4 @@
-# [Home](https://github.com/Okaythis/okay-example/wiki)
+# [Home](/Okaythis/okay-example/wiki)
 ### Client
 * [Mobile Client Settings](/Okaythis/okay-example/wiki/Mobile-Client-Settings)
 
