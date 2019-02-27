@@ -5,3 +5,4 @@
 ### Server
 * [Okay Server Integration](https://github.com/Okaythis/okay-example/wiki/Okay-Server-Integration)
 * [Maven Artifacts Repository](https://github.com/Okaythis/okay-example/wiki/Maven-Artifacts-Repository)
+* [Server Response Status Codes](/Server-Response-Status-Codes)
