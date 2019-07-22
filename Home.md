@@ -4,3 +4,5 @@ To implement mobile application for Android using _Okay SDK_ start with [Android
 Also take a look on the [Mobile Client Settings](/Okaythis/okay-example/wiki/Mobile-Client-Settings) page to get required data.
 
 Starting point for developing server is the [Okay Server Integration](/Okaythis/okay-example/wiki/Okay-Server-Integration) page. Also browse source code of this repository for simple implementation of server.
+
+For a quick start follow [this instruction](/Okaythis/okay-example/wiki/Quick-Start).
