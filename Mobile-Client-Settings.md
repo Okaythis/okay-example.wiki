@@ -2,8 +2,8 @@ To use Okay SDK you need **installationId** and **pubPss** key. They are issued 
 
 |PSMP Version|Platform|Installation|
 |---|---|---|
-|1.0.2|IOS|9980|
-|1.0.2|ANDROID|9990|
+|1.0.3|IOS|9980|
+|1.0.3|ANDROID|9990|
 
 ## Public PSS Keys
 
