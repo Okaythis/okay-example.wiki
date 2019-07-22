@@ -7,7 +7,7 @@ On the email address submitted in the registration form you will receive the ins
 ## Set your settings
 Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to change settings. Fill in mandatory fields:
 * _Name_ - mandatory but has no impact on functionality
-* _Callback_ - must be filled with a URL that can handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from Okay server
+* _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from Okay server
 * _Token_ - alpha-numeric sequence that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it in secret
 
 ## Integrate Okay server
