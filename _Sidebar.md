@@ -1,4 +1,8 @@
 # [Home](/Okaythis/okay-example/wiki)
+
+
+* [Quick Start](/Okaythis/okay-example/wiki/Quick-Start)
+
 ### Client
 * [Mobile Client Settings](/Okaythis/okay-example/wiki/Mobile-Client-Settings)
 
