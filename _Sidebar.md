@@ -1,7 +1,7 @@
 # [Home](/Okaythis/okay-example/wiki)
 
 
-* [Quick Start](/Okaythis/okay-example/wiki/Quick-Start)
+* [Step-by-Step Guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide)
 
 ### Client
 * [Mobile Client Settings](/Okaythis/okay-example/wiki/Mobile-Client-Settings)
