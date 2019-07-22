@@ -19,8 +19,8 @@ Then add `multi-tenant-gateway-client` dependency:
 <dependency>
     <groupId>com.protectoria.pss</groupId>
     <artifactId>multi-tenant-gateway-client</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
 </dependency>
 ```
 
-The latest version is **1.0.2**
+The latest version is **1.0.3**
