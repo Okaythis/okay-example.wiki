@@ -25,7 +25,4 @@ Create controller using Spring's `org.springframework.web.bind.annotation.RestCo
 ### Create application runner
 Create Spring application runner ([example](/Okaythis/okay-example/blob/master/src/main/java/com/protectoria/okay/example/CommandLineApplication.java)). Also you might need [Jackson's serializers](/Okaythis/okay-example/tree/master/src/main/java/com/protectoria/okay/example/jackson) to parse JSON.
 
-At this step your server-side integration is finished. Proceed with mobile application development.
-
-## Integrate mobile application
-Use our SDK for [iOS](/Okaythis/PSACommonIOS) and [Android](/Okaythis/okay-sdk-android) mobile platforms to integrate with Okay server. Follow the instructions on this [wiki](/Okaythis/okay-sdk-android/wiki).
+At this step your server-side integration is finished. 
