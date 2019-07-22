@@ -5,4 +5,4 @@ Also take a look on the [Mobile Client Settings](/Okaythis/okay-example/wiki/Mob
 
 Starting point for developing server is the [Okay Server Integration](/Okaythis/okay-example/wiki/Okay-Server-Integration) page. Also browse source code of this repository for simple implementation of server.
 
-For a quick start follow [this instruction](/Okaythis/okay-example/wiki/Quick-Start).
+For a quick start follow [this instruction](/Okaythis/okay-example/wiki/Step-by-Step-Guide).
