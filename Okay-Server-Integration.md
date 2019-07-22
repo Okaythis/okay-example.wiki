@@ -1,4 +1,4 @@
-To start using the Okay Application your server should be integrated with the Okay Server. Your server need to support three types of requests and three types of callbacks. Send a request to link a new user, authenticate them or check authentication status. Listen to three types of callbacks to receive notifications when user accomplished linking, responded to authentication request or removed your service from the list of supporting ones.
+To start using the Okay Application your server should be integrated with the Okay Server using REST interface. Your server need to support three types of requests and three types of callbacks. Send a request to link a new user, authenticate them or check authentication status. Listen to three types of callbacks to receive notifications when user accomplished linking, responded to authentication request or removed your service from the list of supporting ones.
 
 ### Before you start
 If you use Java to implement you server there is the maven repository with all required artifacts. Please follow the [Maven Artifacts Repository](/Okaythis/okay-example/wiki/Maven-Artifacts-Repository) page to get them.
