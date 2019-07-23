@@ -103,6 +103,10 @@ The target URI should be configured at Okay website on _Tenant Settings_ page.
 When an end user completes linking the Okay server sends `ServerLinkUserCallback`:
 ```
 {
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    },
     "type": 101,
     "userExternalId": "unique user identifier",
     "signature": "callback signature"
@@ -114,6 +118,10 @@ Check _Callback Types_ page for all available values of `type`.
 The `ServerAuthUserCallback` is sent when response from Okay mobile application is received.
 ```
 {
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    },
     "type": 102,
     "userExternalId": "unique user identifier",
     "sessionExternalId": "unique session identifier",
@@ -130,6 +138,10 @@ The `authResult` has the same structure as in [ServerAuthCheckUserResponse](#Che
 When an end user removes your service from list of connected services at the Okay application the `ServerUnlinkUserCallback` is sent:
 ```
 {
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    },
     "type": 103,
     "userExternalId": "unique user identifier",
     "signature": "callback signature"
