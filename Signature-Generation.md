@@ -20,6 +20,8 @@ For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secre
 ### Link User Callback
 `BASE64[SHA256(userExternalId | status | type | secret)]`
 
+For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate `BASE64[SHA256('169UERROR101madonna')]` value. That is `'7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8='`
+
 ### Authentication (Authorization) Callback
 `BASE64[SHA256(userExternalId | sessionExternalId | status | type | data | dataType | secret)]`
 
