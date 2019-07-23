@@ -28,10 +28,10 @@ A secret is used to generate signature for every request. You entered it in _Tok
 ## 3. Add Link User Workflow to Your Server
 To integrate with the Okay your server you must be able to _make requests_ and _handle callbacks_.
 
-Linking the end-user, starting an authorization transaction and checking transaction status are triggered by your back-end server only. Thus your back-end need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
+Linking the end-user, starting an authorization transaction and checking transaction status are triggered by your back-end server only. Thus your back-end need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of the following types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
 
 #### Provide a Unique Value Generator
-Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID. Use this value in all requests instead of `"user unique identifier"` in the examples below.
+Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID or a primary key in your database. Use this value in all requests instead of `"user unique identifier"` in the examples below.
 
 #### Create Link User Trigger
 When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`.
@@ -43,11 +43,11 @@ It has the following JSON structure
     "signature": BASE64[SHA256(tenantId | userExternalId | secret)]
 }
 ```
-You need to send the following JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
+To use our demostand you need to send the following JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
 
-First generate signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `'2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks='`. If you have any take a look at [detailed explanation](/Okaythis/okay-example/wiki/Signature-Generation#structure).
+First generate a signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate the value of `BASE64[SHA256('10000U12hollywood')]`. This would be `2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks=`. If you have any questions take a look at [detailed explanation](/Okaythis/okay-example/wiki/Signature-Generation#structure).
 
-After that create JSON with your data. In our example the result is
+After that create a JSON with your data. In our example the result is
 ```
 {
     "tenantId": 10000,
@@ -56,7 +56,7 @@ After that create JSON with your data. In our example the result is
 }
 ```
 
-Send creates JSON to the Okay server using `POST` method. Do not forget to add `Content-Type` header:
+Send the JSON to the Okay server using the `POST` method. Do not forget to add the `Content-Type` header:
 ```
 POST https://demostand.okaythis.com/gateway/link
 Content-Type: application/json
