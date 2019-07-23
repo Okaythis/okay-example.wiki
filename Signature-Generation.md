@@ -9,7 +9,7 @@ To create signature concatenate all fields from request, response or callback an
 ### Link User Request
 `BASE64[SHA256(tenantId | userExternalId | secret)]`
 
-For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `'2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks='`
+For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks=`
 
 ### Authenticate User (Authorize User Action) Request
 `BASE64[SHA256(tenantId | userExternalId | guiHeader | guiText | type | secret)]`
@@ -20,7 +20,7 @@ For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secre
 ### Link User Callback
 `BASE64[SHA256(userExternalId | status | type | secret)]`
 
-For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate `BASE64[SHA256('169UERROR101madonna')]` value. That is `'7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8='`
+For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate `BASE64[SHA256('169UERROR101madonna')]` value. That is `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`
 
 ### Authentication (Authorization) Callback
 `BASE64[SHA256(userExternalId | sessionExternalId | status | type | data | dataType | secret)]`
