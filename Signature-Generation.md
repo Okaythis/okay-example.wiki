@@ -9,6 +9,8 @@ To create signature concatenate all fields from request, response or callback an
 ### Link User Request
 `BASE64[SHA256(tenantId | userExternalId | secret)]`
 
+For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `'2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks='`
+
 ### Authenticate User (Authorize User Action) Request
 `BASE64[SHA256(tenantId | userExternalId | guiHeader | guiText | type | secret)]`
 
