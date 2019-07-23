@@ -1,3 +1,5 @@
+### [Prerequisites](/Okaythis/okay-example/wiki/Prerequisites)
+
 ## Create an account
 Before you start create a new Tenant (account for your service) at [Okay website](https://okaythis.com/signup).
 
@@ -11,9 +13,9 @@ Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome
 * _Token_ - alpha-numeric sequence that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it in secret
 
 ## Integrate Okay server
-To integrate with Okay your server must be able to make requests and handle callbacks. Their structure is described on [Okay Server Integration](/Okaythis/okay-example/wiki/Okay-Server-Integration) page. Also consider exploring example implementation in this repo.
+To integrate with Okay your server must be able to make requests and handle callbacks. Their structure is described on [Okay Server Integration](/Okaythis/okay-example/wiki/Okay-Server-Integration) page. Also consider example implementation in this repo.
 
-### Create Server application
+#### Create Server application
 Create new Spring-based application and add [Okay dependencies](/Okaythis/okay-example/wiki/Maven-Artifacts-Repository). You should end up with the following [pom.xml](/Okaythis/okay-example/blob/master/pom.xml).
 
 ### Create REST Client for your mobile application
