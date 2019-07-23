@@ -14,7 +14,7 @@ For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secre
 ### Authenticate User (Authorize User Action) Request
 `BASE64[SHA256(tenantId | userExternalId | guiHeader | guiText | type | secret)]`
 
-For example, if `tenantId` is 12000, `userExternalId` is `AATFR7851`, `type` is `101` (simple scenario with OK/Cancel buttons), `guiText` is `Have you requested authorization request?`, `guiHeader` is `Secure Service Request` and `secret` is `password` you need to calculate the value of `BASE64[SHA256('12000AATFR7851Secure Service RequestHave you requested authorization request?101password')]`. This would be `BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ=`.
+For example, if `tenantId` is 12000, `userExternalId` is `AATFR7851`, `type` is `101`, `guiText` is `Have you requested authorization request?`, `guiHeader` is `Secure Service Request` and `secret` is `password` you need to calculate the value of `BASE64[SHA256('12000AATFR7851Secure Service RequestHave you requested authorization request?101password')]`. This would be `BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ=`.
 
 ### Check Authentication (Authorization) Status Request
 `BASE64[SHA256(tenantId | sessionExternalId | secret)]`
