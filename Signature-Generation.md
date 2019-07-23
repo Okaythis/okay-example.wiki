@@ -1,7 +1,7 @@
-Every request and callback contains the `signature` field. Its value is based on the _secret token_ that is set on the Okay website on the _Tenant Settings_ page and data in transferring object. As this token is known by you and Okay server only both servers can be sure that request is received from trusted sender.
+Every request and callback contains the `signature` field. Its value is based on the _secret token_ that is set on the Okay website on the _Tenant Settings_ page, and data in transferring object. As this token is known by you and Okay server only both servers can be sure that the request is received from trusted sender.
 
-### Java developers note
-You can use `com.protectoria.gateway.tenant.signature.SignatureService` that is shipped with `multi-tenant-gateway-client` artifact to generate signatures. Use an example from [OkayRestClient](https://github.com/Okaythis/okay-example/blob/ff3092ddeba55812b647d8fca3ea2e4e5d5e772f/src/main/java/com/protectoria/okay/example/client/OkayRestClient.java#L48).
+### Java developers notice
+You can use `com.protectoria.gateway.tenant.signature.SignatureService` that is shipped with `multi-tenant-gateway-client` artifact to generate signatures. Use an example from [OkayRestClient](/Okaythis/okay-example/blob/ff3092ddeba55812b647d8fca3ea2e4e5d5e772f/src/main/java/com/protectoria/okay/example/client/OkayRestClient.java#L48).
 
 ### Structure
 To create signature concatenate all fields from request, response or callback and _secret token_. Then get its _binary_ hash using `SHA-256` algorithm. After that encode _binary_ data with `Base64` encoding. 
