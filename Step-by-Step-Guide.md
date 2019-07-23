@@ -43,9 +43,18 @@ It has the following JSON structure
 ```
 You need to send the following JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
 
-First generate signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `'2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks='`
+First generate signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `'2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks='`. If you have any take a look at [detailed explanation](/Okaythis/okay-example/wiki/Signature-Generation#structure).
 
-Then create JSON with your data. In our example the result is
+After that create JSON with your data. In our example the result is
+```
+{
+    "tenantId": 10000,
+    "userExternalId": "U12",
+    "signature": "2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks="
+}
+```
+
+Send creates JSON to the Okay server using `POST` method. Do not forget to add `Content-Type` header:
 ```
 POST https://demostand.okaythis.com/gateway/link
 Content-Type: application/json
@@ -55,8 +64,16 @@ Content-Type: application/json
     "signature": "2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks="
 }
 ```
-
-Take a look at example implementations: [PHP](/Okaythis/okay-example/wiki/Okay-Server-Integration-Example-(PHP)), [Java](Okaythis/okay-example/blob/ff3092ddeba55812b647d8fca3ea2e4e5d5e772f/src/main/java/com/protectoria/okay/example/client/OkayRestClient.java#L44).
+When your request is correct you'll get a response with the following body:
+```
+{
+    "status": {
+        "code": 0,
+        "message": "OK"
+    }
+    "sessionExternalId": "session identifier"
+}
+```
 
 Implement the rest of requests from [this page](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests).
 
