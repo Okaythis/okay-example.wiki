@@ -1,1 +1,1 @@
-![Logo](https://okaythis.com/static/Logo_Footer.svg)
+[![Logo](https://okaythis.com/static/Logo_Footer.svg)](https://okaythis.com)
