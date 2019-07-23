@@ -18,7 +18,7 @@ Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome
 To make any request you need to provide your Tenant id. You can obtain it from Okay Admin Panel:
 1. Login to [Okay Admin Panel](https://demostand.okaythis.com/pss-admin/)
 1. Go to [Tenants page](https://demostand.okaythis.com/multi-tenant-admin/tenants)
-1. See th number in the first column in the row with your service name. This is your Tenant id
+1. See the number in the first column in the row with your service name. This is your Tenant id
 
 In all examples below use this number instead of `<your tenant id>`.
 
@@ -28,7 +28,7 @@ A secret is used to generate signature for every request. You entered it in _Tok
 ## 3. Add Link User Workflow to Your Server
 To integrate with the Okay your server you must be able to _make requests_ and _handle callbacks_.
 
-Linking end-user, starting authorization transaction and checking transaction status are triggered by your server only. Thus it need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
+Linking the end-user, starting an authorization transaction and checking transaction status are triggered by your back-end server only. Thus your back-end need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
 
 #### Provide a Unique Value Generator
 Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID. Use this value in all requests instead of `"user unique identifier"` in the examples below.
