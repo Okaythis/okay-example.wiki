@@ -109,6 +109,67 @@ The Okay service sends all callbacks to URL that you set in _Callback_ field on 
 ```
 To avoid attacks make sure you check received signature. For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate the value of `BASE64[SHA256('169UERROR101madonna')]`. This would be `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
 
+At this point the user linking scenario is finished.
+
 ## 6. Add Authorize User Action Workflow to Your Server
+To authenticate a user or authorize a user action your server need to send `ServerAuthUserRequest` with the following structure:
+```
+{
+    "tenantId": <your tenant id>,
+    "userExternalId": "user unique identifier",
+    "type": <authorization type code>,
+    "authParams": {
+        "guiText": "message that is shown in the Okay application",
+        "guiHeader": "header of the message that is shown in the Okay application"
+    },
+    "signature": BASE64[SHA256(tenantId | userExternalId | guiHeader | guiText | type | secret)]
+}
+```
+All possible codes of _type_ are listed on the [Session Types](/Okaythis/okay-example/wiki/Session-Types) page.
+
+The _authParams_ contains text which an end-user see when request is received. 
+
+First generate a signature. For example, if `tenantId` is 12000, `userExternalId` is `AATFR7851`, `type` is `101` (simple scenario with OK/Cancel buttons), `guiText` is `Have you requested authorization request?`, `guiHeader` is `Secure Service Request` and `secret` is `password` you need to calculate the value of `BASE64[SHA256('12000AATFR7851Secure Service RequestHave you requested authorization request?101password')]`. This would be `BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ=`.
+
+After that create a JSON with your data. In our example the result is
+```
+{
+    "tenantId": 12000,
+    "userExternalId": "AATFR7851",
+    "type": 101,
+    "authParams": {
+        "guiText": "Have you requested authorization request?",
+        "guiHeader": "Secure Service Request"
+    },
+    "signature": "BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ="
+}
+```
+
+To use our demostand you need to send that JSON to `https://demostand.okaythis.com/gateway/auth` using HTTP `POST` method. Do not forget to add the `Content-Type` header:
+```
+POST https://demostand.okaythis.com/gateway/auth
+Content-Type: application/json
+{
+    "tenantId": 12000,
+    "userExternalId": "AATFR7851",
+    "type": 101,
+    "authParams": {
+        "guiText": "Have you requested authorization request?",
+        "guiHeader": "Secure Service Request"
+    },
+    "signature": "BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ="
+}
+```
+When your request is correct you'll get a response with the following body:
+```
+{
+    "status": {
+        "code": 0,
+        "message": "Ok"
+    },
+    "sessionExternalId": "unique session identifier"
+}
+```
+`sessionExternalId` can be used to check status of this request.
 
 If you want to use the SDK instead of the Okay app you can look at our guide.
