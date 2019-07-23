@@ -98,6 +98,10 @@ When an end-user clicks Ok or Cancel in Okay Application the result is sent to O
 Okay server sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
 ```
 {
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    },
     "type": 101,
     "userExternalId": "unique user identifier",
     "signature": BASE64[SHA256(userExternalId | status | type | secret)]
