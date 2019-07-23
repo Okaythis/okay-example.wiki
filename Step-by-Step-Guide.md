@@ -1,35 +1,37 @@
 ## [Prerequisites](/Okaythis/okay-example/wiki/Prerequisites)
 
 ## 1. Create an account
-Before you start create a new Tenant (account for your service) at [Okay website](https://okaythis.com/signup).
+Before you start create a new Tenant (account for your service) at the [Okay website](https://okaythis.com/signup).
 
 ### Complete registration
-On the email address submitted in the registration form you will receive the instruction for setting password to accomplish registration.
+The email address used in the registration on the Okay website will receive instructions for completing the registration, including setting a password.
+
+Our advice is that you first try to do an integration using the Okay app on a client device. This will only require you to integrate your back-end with the Okay service. Once you can use the Okay app for authentications and transaction verifications you can switch to using the SDK. By doing it this way you can be sure that your back-end is working correctly.
 
 ## 2. Set your settings
 Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to change settings. Fill in mandatory fields:
-* _Name_ - mandatory but has no impact on functionality
-* _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from Okay server
-* _Token_ - alphanumeric sequence (aka secret) that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it in secret
+* _Name_ - this is mandatory, but has no impact on functionality
+* _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from the Okay server
+* _Token_ - alphanumeric sequence (aka secret) that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it secret
 
 #### Know Your Tenant Id
 To make any request you need to provide your Tenant id. You can obtain it from Okay Admin Panel:
-1. login to [Okay Admin Panel](https://demostand.okaythis.com/pss-admin/)
-1. go to [Tenants page](https://demostand.okaythis.com/multi-tenant-admin/tenants)
-1. find a number in the first column in the row with your service name. That is your Tenant id
+1. Login to [Okay Admin Panel](https://demostand.okaythis.com/pss-admin/)
+1. Go to [Tenants page](https://demostand.okaythis.com/multi-tenant-admin/tenants)
+1. See th number in the first column in the row with your service name. This is your Tenant id
 
-In all examples below put this number instead of `<your tenant id>`.
+In all examples below use this number instead of `<your tenant id>`.
 
 #### Know your secret
 A secret is used to generate signature for every request. You entered it in _Token_ field.
 
 ## 3. Add Link User Workflow to Your Server
-To integrate with Okay your server must be able to make requests and handle callbacks.
+To integrate with the Okay your server you must be able to _make requests_ and _handle callbacks_.
 
 Linking end-user, starting authorization transaction and checking transaction status are triggered by your server only. Thus it need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
 
-#### Provide Unique Value Generator
-Your server need to generate and store **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose value, for example UUID. Use it in all requests instead of `"user unique identifier"`.
+#### Provide a Unique Value Generator
+Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID. Use this value in all requests instead of `"user unique identifier"` in the examples below.
 
 #### Create Link User Trigger
 When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`.
