@@ -30,7 +30,7 @@ The Okay server responds with the `ServerLinkUserResponse`:
 ```
 An end user needs the `linkingCode` to accomplish linking.
 
-When you receive a response from the Okay service your service check if it was successful by examining the `status` object. possible codes are listed on the [Server Response Status Codes](/Okaythis/okay-example/wiki/Server-Response-Status-Codes) page.
+When you receive a response from the Okay service your service check if it was successful by examining the `status` object. All possible codes are listed on the [Server Response Status Codes](/Okaythis/okay-example/wiki/Server-Response-Status-Codes) page.
 
 ### Authenticate User (Authorize User Action)
 To authenticate a user or authorize a user action send `ServerAuthUserRequest`:
@@ -40,7 +40,7 @@ Content-Type: application/json
 {
     "tenantId": <your tenant id>,
     "userExternalId": "user unique identifier",
-    "type": "authorization type",
+    "type": <authorization type>,
     "authParams": {
         "guiText": "message that is shown in the Okay application",
         "guiHeader": "header of the message that is shown in the Okay application"
@@ -48,6 +48,7 @@ Content-Type: application/json
     "signature": "request signature"
 }
 ```
+All possible codes of _type_ are listed on the [Session Types](/Okaythis/okay-example/wiki/Session-Types) page.
 The Okay server responds with `ServerAuthUserResponse`:
 ```
 {
