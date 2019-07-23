@@ -70,8 +70,9 @@ When your request is correct you'll get a response with the following body:
     "status": {
         "code": 0,
         "message": "OK"
-    }
-    "sessionExternalId": "session identifier"
+    },
+    "linkingCode": "unique short-living code",
+    "linkingQrImg": "base64-encoded image of QR code"
 }
 ```
 
