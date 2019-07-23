@@ -75,7 +75,7 @@ When your request is correct you'll get a response with the following body:
     "linkingQrImg": "base64-encoded image of QR code"
 }
 ```
-This `linkingCode` need to be delivered to the end-user in order to accomplish _linking workflow_. You can use `linkingQrImg` to show code on your website.
+This `linkingCode` need to be delivered to the end-user in order to accomplish _linking workflow_.
 
 To proceed with _linking workflow_ switch to mobile application development.
 
@@ -90,12 +90,16 @@ In your application call Okay application and pass `linkingCode` that you receiv
 That will show Okay application to the end-user and after they finish the flow the application will return the result back to your application.
 _Note_ that this result just informs you whether an end-user clicked Ok or Cancel but not the Okay server result.
 
+## 5. Add Link User Callback to Your Server
+When an end-user clicks Ok or Cancel in Okay Application the result is sent to Okay server that links the user device with your user identifier. So in order to understand if Okay server accomplished linking your server need to wait for Link User Callback.
 
-
-
-
-
-
-## 5. Add Authorize User Action Workflow to Your Server
-To authenticate user or authorize user action send `ServerAuthUserRequest`.
+Okay server sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
+```
+{
+    "type": 101,
+    "userExternalId": "unique user identifier",
+    "signature": BASE64[SHA256(userExternalId | status | type | secret)]
+}
+```
+To avoid attacks make sure you check received signature. For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate `BASE64[SHA256('169UERROR101madonna')]` value. That is `'7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8='`.
 
