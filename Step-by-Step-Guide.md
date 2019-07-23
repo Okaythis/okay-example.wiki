@@ -93,7 +93,7 @@ That will show Okay application to the end-user and after they finish the flow t
 _Note_ that this result just informs you whether an end-user clicked Ok or Cancel but not the Okay service result.
 
 ## 5. Add Link User Callback to Your Server
-When an end-user clicks Ok or Cancel in Okay Application the result is sent to Okay service that links the user device with your user identifier. So in order to understand if the Okay service accomplished linking your server need to wait for Link User Callback.
+When an end-user clicks Ok or Cancel in the Okay Application the result is sent to Okay service that links the user device with your user identifier. So in order to understand if the Okay service accomplished linking your server need to wait for Link User Callback.
 
 The Okay service sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
 ```
@@ -145,21 +145,7 @@ After that create a JSON with your data. In our example the result is
 }
 ```
 
-To use our demostand you need to send that JSON to `https://demostand.okaythis.com/gateway/auth` using HTTP `POST` method. Do not forget to add the `Content-Type` header:
-```
-POST https://demostand.okaythis.com/gateway/auth
-Content-Type: application/json
-{
-    "tenantId": 12000,
-    "userExternalId": "AATFR7851",
-    "type": 101,
-    "authParams": {
-        "guiText": "Have you requested authorization request?",
-        "guiHeader": "Secure Service Request"
-    },
-    "signature": "BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ="
-}
-```
+To use our demostand you need to send that JSON to `https://demostand.okaythis.com/gateway/auth` using HTTP `POST` method. Do not forget to add the `Content-Type` header.
 When your request is correct you'll get a response with the following body:
 ```
 {
@@ -170,6 +156,44 @@ When your request is correct you'll get a response with the following body:
     "sessionExternalId": "unique session identifier"
 }
 ```
-`sessionExternalId` can be used to check status of this request.
+`sessionExternalId` can be used later to check status of this request.
+
+## 7. Add Authorize User Action Workflow to Mobile Application
+In this scenario the Okay Application handles requests form the Okay service. No implementation is required.
+
+The end-user just follows instructions on mobile phone.
+
+## 8. Add Authorize User Callback to Your Server
+When an end-user accomplishes flow in the Okay Application the result is sent to the Okay service that transforms data and sends to your server. In order to receive the end-user answer your server must wait for Authorization Callback.
+
+The Okay service sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
+```
+{
+    "status": {
+        "code": <status code>,
+        "message": "status message"
+    },
+    "type": 102,
+    "userExternalId": "unique user identifier",
+    "sessionExternalId": "unique session identifier",
+    "authResult": {
+        "dataType": <result data type code>,
+        "data": "user response"
+    },
+    "signature": BASE64[SHA256(userExternalId | sessionExternalId | status | type | data | dataType | secret)]
+}
+```
+To avoid attacks make sure you check received signature.
+
+Callbacks of this type contains an end-user answer in _authResult_ field. _dataType_ describes the type of data encrypted in the _data_ field. Navigate to [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to see all available values for the _dataType_.
+
+At this point the transaction is finished and your server has information that an end-user sent.
+
+## 9. Additional Information
+
+There additional request type that allows your server to check transaction status at the time of its execution. See 
+[this page](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status) for more details.
+
+To support cases when an end-user removes your service from their list add [Unlink User Callback](/Okaythis/okay-example/wiki/Okay-Server-Integration#unlink-user-callback) support.
 
 If you want to use the SDK instead of the Okay app you can look at our guide.
