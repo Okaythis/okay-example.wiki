@@ -105,6 +105,6 @@ Okay server sends all callbacks to URL that you set in _Callback_ field on the s
 ```
 To avoid attacks make sure you check received signature. For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate `BASE64[SHA256('169UERROR101madonna')]` value. That is `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
 
-## 6. Add Authenticate User (Authorize User Action) Workflow to Your Server
+## 6. Add Authorize User Action Workflow to Your Server
 
 If you want to use the SDK instead of the Okay app you can look at our guide.
