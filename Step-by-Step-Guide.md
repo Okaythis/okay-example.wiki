@@ -107,3 +107,4 @@ To avoid attacks make sure you check received signature. For example, if `userEx
 
 ## 6. Add Authenticate User (Authorize User Action) Workflow to Your Server
 
+If you want to use the SDK instead of the Okay app you can look at our guide.
