@@ -33,7 +33,7 @@ An end user needs the `linkingCode` to accomplish linking.
 When you receive a response from the Okay service your service check if it was successful by examining the `status` object. possible codes are listed on the [Server Response Status Codes](/Okaythis/okay-example/wiki/Server-Response-Status-Codes) page.
 
 ### Authenticate User (Authorize User Action)
-To authenticate user or authorize user action send `ServerAuthUserRequest`:
+To authenticate a user or authorize a user action send `ServerAuthUserRequest`:
 ```
 POST /gateway/auth
 Content-Type: application/json
@@ -95,9 +95,9 @@ Navigate to [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to
 
 # Callbacks
 Some actions might take user some time to accomplish. To prevent long lasting requests and overloading the Okay server with enormous amount of the [Check Requests](#Check-Authentication-Authorization-Status) the Okay server sends callbacks when long lasting action is completed.
-The target URI should be configured at Okay website on _Tenant Settings_ page.
+The target URI should be configured with the Okay website on the _Tenant Settings_ page.
 
-**Note:** every callback ships with `signature` value. Check it to make sure the request is received from Okay server.
+**Note:** every callback has a `signature` value. Check it to make sure the request is received from the Okay service.
 
 ### Link User Callback
 When an end user completes linking the Okay server sends `ServerLinkUserCallback`:
