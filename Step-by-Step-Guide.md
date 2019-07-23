@@ -1,4 +1,4 @@
-### [Prerequisites](/Okaythis/okay-example/wiki/Prerequisites)
+## [Prerequisites](/Okaythis/okay-example/wiki/Prerequisites)
 
 ## Create an account
 Before you start create a new Tenant (account for your service) at [Okay website](https://okaythis.com/signup).
