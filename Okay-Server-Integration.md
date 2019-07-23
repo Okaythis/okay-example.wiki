@@ -23,7 +23,7 @@ The Okay server responds with the `ServerLinkUserResponse`:
     "status": {
         "code": <status code>,
         "message": "status message"
-    }
+    },
     "linkingCode": "unique short-living code",
     "linkingQrImg": "base64-encoded image of QR code"
 }
@@ -54,7 +54,7 @@ The Okay server responds with `ServerAuthUserResponse`:
     "status": {
         "code": <status code>,
         "message": "status message"
-    }
+    },
     "sessionExternalId": "unique session identifier"
 }
 ```
@@ -84,7 +84,7 @@ The Okay server responds with `ServerAuthCheckUserResponse`:
     "status": {
         "code": <status code>,
         "message": "status message"
-    }
+    },
     "authResult": {
         "dataType": <result data type code>,
         "data": "user response"
