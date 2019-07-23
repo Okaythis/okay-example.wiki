@@ -12,11 +12,6 @@ Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome
 * _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from Okay server
 * _Token_ - alphanumeric sequence (aka secret) that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it in secret
 
-## 3. Integrate your server with Okay server
-To integrate with Okay your server must be able to make requests and handle callbacks.
-
-Linking end-user, starting authorization transaction and checking transaction status are triggered by your server only. Thus it need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
-
 #### Know Your Tenant Id
 To make any request you need to provide your Tenant id. You can obtain it from Okay Admin Panel:
 1. login to [Okay Admin Panel](https://demostand.okaythis.com/pss-admin/)
@@ -25,14 +20,19 @@ To make any request you need to provide your Tenant id. You can obtain it from O
 
 In all examples below put this number instead of `<your tenant id>`.
 
+#### Know your secret
+A secret is used to generate signature for every request. You entered it in _Token_ field.
+
+## 3. Add Link User Workflow to Your Server
+To integrate with Okay your server must be able to make requests and handle callbacks.
+
+Linking end-user, starting authorization transaction and checking transaction status are triggered by your server only. Thus it need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
+
 #### Provide Unique Value Generator
 Your server need to generate and store **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose value, for example UUID. Use it in all requests instead of `"user unique identifier"`.
 
-#### Know your secret
-A secret is used to generate signature for every request. You entered it in _Token_ field on previous step.
-
 #### Create Link User Trigger
-Start with [Linking User](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user).
+When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`.
 It has the following JSON structure
 ```
 {
@@ -77,12 +77,10 @@ When your request is correct you'll get a response with the following body:
 ```
 This `linkingCode` need to be delivered to the end-user in order to accomplish _linking workflow_. You can use `linkingQrImg` to show code on your website.
 
+To proceed with _linking workflow_ switch to mobile application development.
 
+## 4. Add Link User Workflow to Your Mobile Application
 
+## 5. Add Authorize User Action Workflow to Your Server
+To authenticate user or authorize user action send `ServerAuthUserRequest`.
 
-#### Implement callback listeners
-Since some user actions are long-lasting Okay server uses callbacks to inform integrated services about requests results. When an end-user accomplishes linking the [ServerLinkUserCallback](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user-callback) is sent; [ServerAuthUserCallback](/Okaythis/okay-example/wiki/Okay-Server-Integration#authentication-authorization-callback) is sent when an end-user finishes authorization transaction; when an end-user removes your service from their list [ServerUnlinkUserCallback](/Okaythis/okay-example/wiki/Okay-Server-Integration#unlink-user-callback) is sent.
-
-Start with [Link User Callback](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user-callback).
-
-At this step your server-side integration is finished. 
