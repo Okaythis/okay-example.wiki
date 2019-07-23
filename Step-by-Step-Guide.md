@@ -11,7 +11,7 @@ Our advice is that you first try to do an integration using the Okay app on a cl
 ## 2. Set your settings
 Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to change settings. Fill in mandatory fields:
 * _Name_ - this is mandatory, but has no impact on functionality
-* _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from the Okay server
+* _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from the Okay service
 * _Token_ - alphanumeric sequence (aka secret) that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it secret
 
 #### Know Your Tenant Id
@@ -56,7 +56,7 @@ After that create a JSON with your data. In our example the result is
 }
 ```
 
-Send the JSON to the Okay server using the `POST` method. Do not forget to add the `Content-Type` header:
+Send the JSON to the Okay service using the `POST` method. Do not forget to add the `Content-Type` header:
 ```
 POST https://demostand.okaythis.com/gateway/link
 Content-Type: application/json
@@ -85,17 +85,17 @@ To proceed with _linking workflow_ switch to mobile application development.
 
 #### Install Okay Application
 First install Okay application on your device: [Android](https://play.google.com/store/apps/details?id=com.protectoria.okaythis), [iOS](https://play.google.com/store/apps/details?id=com.protectoria.okaythis).
-Start it and wait until application is initialized. At start-up application will be registered at Okay server. No other actions with this application is needed.
+Start it and wait until application is initialized. At start-up application will be registered at the Okay service. No other actions with this application is needed.
 
 #### Call Okay Application
 In your application call Okay application and pass `linkingCode` that you received in previous step, your service name that will be displayed on the screen and your `tenantId`.
 That will show Okay application to the end-user and after they finish the flow the application will return the result back to your application.
-_Note_ that this result just informs you whether an end-user clicked Ok or Cancel but not the Okay server result.
+_Note_ that this result just informs you whether an end-user clicked Ok or Cancel but not the Okay service result.
 
 ## 5. Add Link User Callback to Your Server
-When an end-user clicks Ok or Cancel in Okay Application the result is sent to Okay server that links the user device with your user identifier. So in order to understand if Okay server accomplished linking your server need to wait for Link User Callback.
+When an end-user clicks Ok or Cancel in Okay Application the result is sent to Okay service that links the user device with your user identifier. So in order to understand if the Okay service accomplished linking your server need to wait for Link User Callback.
 
-Okay server sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
+The Okay service sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
 ```
 {
     "status": {
