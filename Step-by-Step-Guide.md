@@ -34,7 +34,10 @@ Linking the end-user, starting an authorization transaction and checking transac
 Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID or a primary key in your database. Use this value in all requests instead of `"user unique identifier"` in the examples below.
 
 #### Create Link User Trigger
+User Linking is required to allow your server send requests to the users using the Okay service.
+
 When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`.
+
 It has the following JSON structure
 ```
 {
