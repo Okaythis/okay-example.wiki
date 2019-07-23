@@ -10,7 +10,7 @@ On the email address submitted in the registration form you will receive the ins
 Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to change settings. Fill in mandatory fields:
 * _Name_ - mandatory but has no impact on functionality
 * _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from Okay server
-* _Token_ - alpha-numeric sequence that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it in secret
+* _Token_ - alpha-numeric sequence (aka secret) that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it in secret
 
 ## 3. Integrate your server with Okay server
 To integrate with Okay your server must be able to make requests and handle callbacks.
@@ -23,18 +23,36 @@ To make any request you need to provide your Tenant id. You can obtain it from O
 
 In all examples below put this number instead of `<your tenant id>`.
 
+#### Provide Unique Value Generator
+Your server need to generate and store **unique** identifier for every end-user in order to differentiate between all your users. You can use any alpha-numeric symbols to compose value, for example UUID. Use it value in all requests instead of `"user unique identifier"`.
+
+#### Know your secret
+A secret is used to generate signature for every request. You entered it in _Token_ field on previous step.
+
 #### Create Actions Triggers
 Linking end-user, starting authorization transaction and checking transaction status are triggered by your server only. Thus it need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of corresponding types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
 
 Start with [Linking User](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user).
-You need to send the following JSON to `https://demostand.okaythis.com/gateway/link` using `POST`:
+It has the following JSON structure
+```
+{
+    "tenantId": <your tenant id>,
+    "userExternalId": "user unique identifier",
+    "signature": BASE64[SHA256(tenantId | userExternalId | secret)]
+}
+```
+You need to send the following JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
+
+First generate signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate `BASE64[SHA256('10000U12hollywood')]` value. That is `'2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks='`
+
+Then create JSON with your data. In our example the result is
 ```
 POST https://demostand.okaythis.com/gateway/link
 Content-Type: application/json
 {
-    "tenantId": <your tenant id>,
-    "userExternalId": "user unique identifier",
-    "signature": [Linking User](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user)
+    "tenantId": 10000,
+    "userExternalId": "U12",
+    "signature": "2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks="
 }
 ```
 
