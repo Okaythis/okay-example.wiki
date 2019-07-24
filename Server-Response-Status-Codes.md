@@ -1,4 +1,12 @@
-The Okay server responds with one of the following statuses:
+Every response and callback form the Okay service contains _status_:
+```js
+"status": {
+    "code": <status code>,
+    "message": "status message"
+}
+```
+
+Here is the list of all possible codes:
 
 |Code|Value|
 |----|-----|
