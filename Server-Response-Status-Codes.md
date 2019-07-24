@@ -15,6 +15,7 @@ Here is the list of all possible codes:
 |101 |ERROR|
 
 When status code is `ERROR` the _message_ field has one of the following messages:
+
 |Message|Description|
 |-------|-----------|
 |TenantInactive|Tenant is not active|
