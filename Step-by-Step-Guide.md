@@ -87,7 +87,7 @@ To proceed with _linking workflow_ switch to mobile application development.
 ## 4. Add Link User Workflow to Your Mobile Application
 
 #### Install Okay Application
-First install Okay application on your device: [Android](https://play.google.com/store/apps/details?id=com.protectoria.okaythis), [iOS](https://play.google.com/store/apps/details?id=com.protectoria.okaythis).
+First install Okay application on your device: [Android](https://play.google.com/store/apps/details?id=com.protectoria.okaythis), [iOS](https://apps.apple.com/us/app/okay-this/id1445714228).
 Start it and wait until application is initialized. At start-up application will be registered at the Okay service. No other actions with this application is needed.
 
 #### Call Okay Application
