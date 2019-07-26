@@ -3,4 +3,4 @@ Okay SDK is integrated in the Okay Application. In order to adapt functionality 
 ## Prerequisites
 
 #### Know Service Endpoint
-To integrate SDK you need to know service endpoint. 
+To integrate SDK you need to know the Oksay service endpoint. 
