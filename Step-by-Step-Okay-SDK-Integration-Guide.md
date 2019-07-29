@@ -3,4 +3,13 @@ Okay SDK is integrated in the Okay Application. In order to adapt functionality 
 ## Prerequisites
 
 #### Know Service Endpoint
-To integrate SDK you need to know the Oksay service endpoint. 
+To integrate SDK you need to know the Okay service endpoint. To use our demostand you need to use `https://demostand.okaythis.com/`.
+
+### Know Your Tenant Id
+To use the Okay service your service must be registered. If you're not registered yet accomplish [the first step in the Step by Step Guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide#1-create-an-account).
+After that follow [this chapter from the same guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide#know-your-tenant-id) to obtain your Tenant Id.
+
+### Know Your Secret
+Secret is used to sign requests to the Okay service. You entered secret [on this step of the guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide#2-set-your-settings).
+
+
