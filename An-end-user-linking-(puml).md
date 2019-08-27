@@ -1,7 +1,5 @@
 @startuml
 
-'hide footbox
-'skinparam handwritten true
 autonumber "**[##]**"
 
 title An end-user linking
