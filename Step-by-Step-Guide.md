@@ -48,7 +48,7 @@ It has the following JSON structure
 ```
 To use our demostand you need to send the following JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
 
-First generate a signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate the value of `BASE64[SHA256('10000U12hollywood')]`. This would be `2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks=`. If you have any questions take a look at [detailed explanation](/Okaythis/okay-example/wiki/Signature-Generation#structure).
+First generate a signature. For example, if your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood` you need to calculate the value of `BASE64[SHA256('10000U12hollywood')]`. This would be `2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks=`. If you have any questions take a look at a [detailed explanation](/Okaythis/okay-example/wiki/Signature-Generation#structure).
 
 After that create a JSON with your data. In our example the result is
 ```
