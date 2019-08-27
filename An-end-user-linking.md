@@ -8,7 +8,7 @@ The purpose of the linking is to create a connection between a user account on y
 ### What is a "linkingCode"?
 A linking code (or `linkingCode` in a request body) is a random sequence of numbers that identifies end users requested work with your service. A linking code expires in a few hours and later might be used to identify other end user.
 
-A linking code from the moment of issue to the expiration or linking accomplishment must be treated as secure data since. Make sure you deliver it using trusted channel.
+A linking code from the moment of issue to the expiration or linking accomplishment must be treated as secure data. Make sure you deliver it using trusted channel.
 
 ### What is callback?
 A callback is a request from the Okay service to your service. It notifies your back-end that operation is completed successfully. When operation is failed no callback is sent.
