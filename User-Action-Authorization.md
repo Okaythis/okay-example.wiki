@@ -17,3 +17,5 @@ Your service can send `ServerAuthCheckUserRequest` with `sessionExternalId` to c
 
 #### What is integrity settings?
 On every transaction the Okay SDK collects some information about mobile phone state that might distort details of the transaction that end user accepts. These are overlays (they might pop-up in front of the application screen and hide protected data, for example, amount of money in payments), secure storage break-in, watermark, etc. This checks are sent to the Okay service to check the integrity of a transaction. If a reset threshold set in your account settings is higher than detected integrity failures a transaction counts as authentic.
+
+To change integrity settings select in the menu *Settings* -> *Integrity Settings* in the Okay Admin Panel.
