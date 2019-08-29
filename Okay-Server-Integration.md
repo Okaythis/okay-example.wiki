@@ -63,6 +63,8 @@ The Okay server responds with `ServerAuthUserResponse`:
 ```
 `sessionExternalId` can be used to check status of this request.
 
+Detailed explanation is [here](/Okaythis/okay-example/wiki/User-Action-Authorization).
+
 ### Check Authentication (Authorization) Status
 Once the _ServerAuthUserResponse_ is received send `ServerAuthCheckUserRequest` to check an end user answer:
 ```
