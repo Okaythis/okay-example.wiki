@@ -14,3 +14,6 @@ Your server receives it when makes an `ServerAuthUserRequest`. On this request t
 
 #### How do I know the session is expired?
 Your service can send `ServerAuthCheckUserRequest` with `sessionExternalId` to check status of a transaction (session). The Okay service will respond with the `ServerAuthCheckUserResponse` that contains `status` field. The status `{code: 0, message: "Timeout"}` indicates that session is expired.
+
+#### What is integrity settings?
+On every transaction the Okay SDK collects some information about mobile phone state that might distort details of the transaction that end user accepts. These are overlays (they might pop-up in front of the application screen and hide protected data, for example, amount of money in payments), secure storage break-in, watermark, etc. This checks are sent to the Okay service to check the integrity of a transaction. If a reset threshold set in your account settings is higher than detected integrity failures a transaction counts as authentic.
