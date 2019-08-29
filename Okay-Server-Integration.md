@@ -32,6 +32,8 @@ An end user needs the `linkingCode` to accomplish linking.
 
 When you receive a response from the Okay service your service check if it was successful by examining the `status` object. All possible codes are listed on the [Server Response Status Codes](/Okaythis/okay-example/wiki/Server-Response-Status-Codes) page.
 
+The purpose of the linking explained [here](/Okaythis/okay-example/wiki/End-User-Linking).
+
 ### Authenticate User (Authorize User Action)
 To authenticate a user or authorize a user action send `ServerAuthUserRequest`:
 ```
