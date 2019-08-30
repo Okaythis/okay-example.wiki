@@ -98,6 +98,8 @@ The Okay server responds with `ServerAuthCheckUserResponse`:
 ```
 Navigate to [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to see all available values for the `dataType`.
 
+Detailed explanation is [here](/Okaythis/okay-example/wiki/Check-Authentication-(Authorization)-Status).
+
 # Callbacks
 Some actions might take user some time to accomplish. To prevent long lasting requests and overloading the Okay server with enormous amount of the [Check Requests](#Check-Authentication-Authorization-Status) the Okay server sends callbacks when long lasting action is completed.
 The target URI should be configured with the Okay website on the _Tenant Settings_ page.
