@@ -1,3 +1,3 @@
-
+When an end user transaction is finished a [callback](/Okaythis/okay-example/wiki/Admin-Panel-Functions) from the Okay service to your service is sent. Even though it the preferred way to get end user transaction status (and result) you might want to check it in some time after transaction is finished.
 
 ![UML Diagram](http://www.plantuml.com/plantuml/svg/rLDDQyCm3BtxLuWU3QllFOoMp8p2jewuFGnsCOwWeQwJMShO_ltaiO_aKCXfC1sCaFJUuptmcjXd7ivHgLwQDhIzJmoBfsx8u32_jW4Nu0dsc6JnDPdUxax-VN9R1j-NQhbSmcRW8-opJ-G3jrq2LrIn0LagDQ66g-in7bPmYmmymcfDI2ITVMFCoSTjepM83nxeEHbJa9YBP7N4S3eGvXfV1YGsHesfHMaglGBtoI8IsuTgT_zuP_TMwukar7U9q9WB9glkt4VyiUaZWqqD52niGi1ULcE0KY3rbsc0rDn4tA6gh7Epui18-Elr1aDiqt_oQkjwLyzpcXgbrlAMB_G1)
