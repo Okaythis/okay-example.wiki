@@ -26,9 +26,12 @@ In all examples below use your actual Tenant ID Number instead of `<your tenant 
 The _Token_ you entered in your settings is also known as a Secret.  A secret is used to generate signatures for every request.
 
 ## 3. Add Link User Workflow to Your Server
-To integrate with the Okay server you must be able to _make requests_ and _handle callbacks_.
+To integrate Okay to your server, the server must be able to _make requests_ and _handle callbacks_.
 
-Linking the end-user, starting an authorization transaction and checking transaction status are triggered by your back-end server only. Thus your back-end need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of the following types: to link end-user send [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user), to authorize end-user action send [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action), to check authorization status send [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status).
+Your back-end will need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of the following types:
+* [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user) - Requests to link the end-user.
+* [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorise-user-action) - Requests to authorise end-user actions.
+* [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorisation-status) - Requests to check an authorisation status.
 
 #### Provide a Unique Value Generator
 Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID or a primary key in your database. Use this value in all requests instead of `"user unique identifier"` in the examples below.
