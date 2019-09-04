@@ -1,7 +1,7 @@
 ## [Prerequisites](/Okaythis/okay-example/wiki/Prerequisites)
 
 ## 1. Create an account
-Before you start create a new Tenant (account for your service) at the [Okay website](https://demostand.okaythis.com/multi-tenant-admin/registration).
+Before you can start, you will need to create a new Tenant.  This Tenant will be the account for your service.  You can create your Tenant at the [Okay website](https://demostand.okaythis.com/multi-tenant-admin/registration).
 
 ### Complete registration
 The email address used in the registration on the Okay website will receive instructions for completing the registration, including setting a password.
