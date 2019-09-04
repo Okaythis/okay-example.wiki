@@ -8,11 +8,11 @@ The email address used in your Tenant creation will receive instructions for com
 
 It is advised that you first try to integrate your device to the Okay Service back-end.  You can do this using the Okay app on your device.  If you can see that the Okay app works for authentications and transaction verification, then the back-end is working correctly and you may switch to the SDK.
 
-## 2. Set your settings
-Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to change settings. Fill in mandatory fields:
-* _Name_ - this is mandatory, but has no impact on functionality
-* _Callback_ - must be filled with a URL that you will use to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from the Okay service
-* _Token_ - alphanumeric sequence (aka secret) that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. Keep it secret
+## 2. Change Your Settings
+Next there are some mandatory fields we will need you to fill out in your account settings.  Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to alter your account settings. The fill in the following fields:
+* _Name_ - While mandatory, this setting will have no impact on functionality.
+* _Callback_ - This must be filled with the URL that you will be using to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from the Okay Service.
+* _Token_ - An alphanumeric sequence that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. This should be kept a secret or you will compromise security.
 
 #### Know Your Tenant Id
 To make any request you need to provide your Tenant id. You can obtain it from Okay Admin Panel:
