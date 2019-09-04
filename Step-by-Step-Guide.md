@@ -3,7 +3,7 @@
 ## 1. Create an Account
 Before you can start, you will need to create a new Tenant.  This Tenant will be the account for your service.  You can create your Tenant at the [Okay website](https://demostand.okaythis.com/multi-tenant-admin/registration).
 
-### Complete the Registration
+#### Complete the Registration
 The email address used in your Tenant creation will receive instructions for completing the registration process.  This will include setting a password to the account.
 
 It is advised that you first try to integrate your device to the Okay Service back-end.  You can do this using the Okay app on your device.  If you can see that the Okay app works for authentications and transaction verification, then the back-end is working correctly and you may switch to the SDK.
