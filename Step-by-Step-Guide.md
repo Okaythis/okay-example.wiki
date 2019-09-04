@@ -6,7 +6,7 @@ Before you can start, you will need to create a new Tenant.  This Tenant will be
 ### Complete the Registration
 The email address used in your Tenant creation will receive instructions for completing the registration process.  This will include setting a password to the account.
 
-Our advice is that you first try to do an integration using the Okay app on a client device. This will only require you to integrate your back-end with the Okay service. Once you can use the Okay app for authentications and transaction verifications you can switch to using the SDK. By doing it this way you can be sure that your back-end is working correctly.
+It is advised that you first try to integrate your device to the Okay Service back-end.  You can do this using the Okay app on your device.  If you can see that the Okay app works for authentications and transaction verification, then the back-end is working correctly and you may switch to the SDK.
 
 ## 2. Set your settings
 Navigate to _Tenants_ page and click on <img src="https://github.com/FortAwesome/Font-Awesome/raw/master/svgs/solid/pencil-alt.svg" width="15"/> button to change settings. Fill in mandatory fields:
