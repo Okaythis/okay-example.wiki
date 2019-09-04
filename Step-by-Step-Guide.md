@@ -14,13 +14,13 @@ Next there are some mandatory fields we will need you to fill out in your accoun
 * _Callback_ - This must be filled with the URL that you will be using to handle [callbacks](/Okaythis/okay-example/wiki/Okay-Server-Integration#callbacks) from the Okay Service.
 * _Token_ - An alphanumeric sequence that is used to create [signatures](/Okaythis/okay-example/wiki/Signature-Generation) and validate requests. This should be kept a secret or you will compromise security.
 
-#### Know Your Tenant Id
-To make any request you need to provide your Tenant id. You can obtain it from Okay Admin Panel:
-1. Login to [Okay Admin Panel](https://demostand.okaythis.com/pss-admin/)
-1. Go to [Tenants page](https://demostand.okaythis.com/multi-tenant-admin/tenants)
-1. See the number in the first column in the row with your service name. This is your Tenant id
+#### Know Your Tenant ID
+To make requests, you will need to provide your Tenant ID. You can obtain it from the Okay Admin Panel:
+1. Login to the [Okay Admin Panel](https://demostand.okaythis.com/pss-admin/).
+2. Go to the [Tenants page](https://demostand.okaythis.com/multi-tenant-admin/tenants).
+3. Your Tenant ID will be the number in the first column in the row with your service name.
 
-In all examples below use this number instead of `<your tenant id>`.
+In all examples below use your actual Tenant ID Number instead of `<your tenant id>`.
 
 #### Know your secret
 A secret is used to generate signature for every request. You entered it in _Token_ field.
