@@ -30,8 +30,8 @@ To integrate Okay to your server, the server must be able to _make requests_ and
 
 Your back-end will need to be able to send [requests](/Okaythis/okay-example/wiki/Okay-Server-Integration#requests) of the following types:
 * [ServerLinkUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#link-user) - Requests to link the end-user.
-* [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorise-user-action) - Requests to authorise end-user actions.
-* [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorisation-status) - Requests to check an authorisation status.
+* [ServerAuthUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#authenticate-user-authorize-user-action) - Requests to authorize end-user actions.
+* [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status) - Requests to check an authorization status.
 
 #### Provide a Unique Value Generator
 Your server needs to generate and store a **unique** identifier for every end-user in order to differentiate between them. You can use any ASCII symbols to compose this value.  A UUID or a primary key from your database can be used for example. Use this value in all requests instead of `"user unique identifier"` in the examples below.
@@ -123,12 +123,13 @@ The data is sent in this JSON format using HTTP `POST` method:
 }
 ```
 To avoid attacks, make sure you check the received signature. 
+
 _Example:_ if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101`, and `secret` is `madonna`, you will need to calculate the value of `BASE64[SHA256('169UERROR101madonna')]`. This would be `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
 
 At this point the user linking scenario is finished.
 
 ## 6. Add Authorize User Action Workflow to Your Server
-To authenticate a user or authorize a user action your server need to send `ServerAuthUserRequest` with the following structure:
+To authenticate a user or authorize a user action, your server will need to send `ServerAuthUserRequest` with the following structure:
 ```
 {
     "tenantId": <your tenant id>,
@@ -141,13 +142,14 @@ To authenticate a user or authorize a user action your server need to send `Serv
     "signature": BASE64[SHA256(tenantId | userExternalId | guiHeader | guiText | type | secret)]
 }
 ```
-All possible codes of _type_ are listed on the [Session Types](/Okaythis/okay-example/wiki/Session-Types) page.
+All options of _type_ are listed on the [Session Types](/Okaythis/okay-example/wiki/Session-Types) page.
 
 The _authParams_ contains text which an end-user see when request is received. 
 
-First generate a signature. For example, if `tenantId` is 12000, `userExternalId` is `AATFR7851`, `type` is `101` (simple scenario with OK/Cancel buttons), `guiText` is `Have you requested authorization request?`, `guiHeader` is `Secure Service Request` and `secret` is `password` you need to calculate the value of `BASE64[SHA256('12000AATFR7851Secure Service RequestHave you requested authorization request?101password')]`. This would be `BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ=`.
+Next generate a signature.
+_Example:_ If `tenantId` is 12000, `userExternalId` is `AATFR7851`, `type` is `101` (simple scenario with OK/Cancel buttons), `guiText` is `Have you requested authorization request?`, `guiHeader` is `Secure Service Request`, and `secret` is `password`, you will need to calculate the value of `BASE64[SHA256('12000AATFR7851Secure Service RequestHave you requested authorization request?101password')]`. This would be `BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ=`.
 
-After that create a JSON with your data. In our example the result is
+Now create a JSON with your data. In our example the result is:
 ```
 {
     "tenantId": 12000,
@@ -161,7 +163,7 @@ After that create a JSON with your data. In our example the result is
 }
 ```
 
-To use our demostand you need to send that JSON to `https://demostand.okaythis.com/gateway/auth` using HTTP `POST` method. Do not forget to add the `Content-Type` header.
+To use our demostand, you need to send that JSON to `https://demostand.okaythis.com/gateway/auth` using HTTP `POST` method and the `Content-Type` header.
 When your request is correct you'll get a response with the following body:
 ```
 {
