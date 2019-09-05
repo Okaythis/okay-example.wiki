@@ -7,7 +7,7 @@ If you use Java to implement you server, there is the maven repository with all 
 
 # Requests
 ### Link User
-When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`:
+When a user wants to add your service to the Okay Application, you need to send the `ServerLinkUserRequest`:
 ```
 POST /gateway/link
 Content-Type: application/json
@@ -32,9 +32,9 @@ The Okay server responds with the `ServerLinkUserResponse`:
 ```
 An end user needs the `linkingCode` to accomplish linking.
 
-When you receive a response from the Okay service your service check if it was successful by examining the `status` object. All possible codes are listed on the [Server Response Status Codes](/Okaythis/okay-example/wiki/Server-Response-Status-Codes) page.
+When you receive a response from the Okay service, check if it was successful by examining the `status` object. All possible codes are listed on the [Server Response Status Codes](/Okaythis/okay-example/wiki/Server-Response-Status-Codes) page.
 
-The purpose of the linking explained [here](/Okaythis/okay-example/wiki/End-User-Linking).
+The purpose of the linking is explained [here](/Okaythis/okay-example/wiki/End-User-Linking).
 
 ### Authenticate User (Authorize User Action)
 To authenticate a user or authorize a user action send `ServerAuthUserRequest`:
@@ -53,7 +53,7 @@ Content-Type: application/json
 }
 ```
 All possible codes of _type_ are listed on the [Session Types](/Okaythis/okay-example/wiki/Session-Types) page.
-The Okay server responds with `ServerAuthUserResponse`:
+The Okay server will respond with `ServerAuthUserResponse`:
 ```
 {
     "status": {
@@ -68,7 +68,7 @@ The Okay server responds with `ServerAuthUserResponse`:
 Detailed explanation is [here](/Okaythis/okay-example/wiki/User-Action-Authorization).
 
 ### Check Authentication (Authorization) Status
-Once the _ServerAuthUserResponse_ is received send `ServerAuthCheckUserRequest` to check an end user answer:
+Once the _ServerAuthUserResponse_ is received, send `ServerAuthCheckUserRequest` to check the end user's answer:
 ```
 POST /gateway/check
 Content-Type: application/json
@@ -83,9 +83,9 @@ Content-Type: application/json
     "signature": "request signature"
 }
 ```
-**Note:** check status periodically increasing interval to avoid DoS of the Okay service.
+**Note:** Check statuses in periodically increasing intervals to avoid DoS of the Okay service.
 
-The Okay server responds with `ServerAuthCheckUserResponse`:
+The Okay server will respond with `ServerAuthCheckUserResponse`:
 ```
 {
     "status": {
@@ -98,18 +98,18 @@ The Okay server responds with `ServerAuthCheckUserResponse`:
     }
 }
 ```
-Navigate to [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to see all available values for the `dataType`.
+Check out the [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to see all available values for the `dataType`.
 
-Detailed explanation is [here](/Okaythis/okay-example/wiki/Check-Authentication-(Authorization)-Status).
+A detailed explanation can be found [here](/Okaythis/okay-example/wiki/Check-Authentication-(Authorization)-Status).
 
 # Callbacks
-Some actions might take user some time to accomplish. To prevent long lasting requests and overloading the Okay server with enormous amount of the [Check Requests](#Check-Authentication-Authorization-Status) the Okay server sends callbacks when long lasting action is completed.
+Some actions might take the user awhile to accomplish. To prevent long lasting requests and overloading the Okay server with an enormous amount of [Check Requests](#Check-Authentication-Authorization-Status), the Okay server sends callbacks when a long lasting action is completed.
 The target URI should be configured with the Okay website on the _Tenant Settings_ page.
 
-**Note:** every callback has a `signature` value. Check it to make sure the request is received from the Okay service.
+**Note:** Every callback has a `signature` value. Check it to make sure the request has been received by the Okay service.
 
 ### Link User Callback
-When an end user completes linking the Okay server sends `ServerLinkUserCallback`:
+When an end user completes linking, the Okay server will send `ServerLinkUserCallback`:
 ```
 {
     "status": {
@@ -121,10 +121,10 @@ When an end user completes linking the Okay server sends `ServerLinkUserCallback
     "signature": "callback signature"
 }
 ```
-Check _Callback Types_ page for all available values of `type`.
+Check the _Callback Types_ page for all available values of `type`.
 
 ### Authentication (Authorization) Callback
-The `ServerAuthUserCallback` is sent when response from Okay mobile application is received.
+The `ServerAuthUserCallback` is sent when the response from the Okay mobile application is received.
 ```
 {
     "status": {
@@ -141,10 +141,10 @@ The `ServerAuthUserCallback` is sent when response from Okay mobile application 
     "signature": "callback signature"
 }
 ```
-The `authResult` has the same structure as in [ServerAuthCheckUserResponse](#Check-Authentication-Authorization-Status).
+The `authResult` has the same structure as the [ServerAuthCheckUserResponse](#Check-Authentication-Authorization-Status).
 
 ### Unlink User Callback
-When an end user removes your service from list of connected services at the Okay application the `ServerUnlinkUserCallback` is sent:
+When an end user removes your service from the list of connected services on the Okay application, the `ServerUnlinkUserCallback` will be sent:
 ```
 {
     "status": {
