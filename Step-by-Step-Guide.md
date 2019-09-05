@@ -52,7 +52,7 @@ It uses the following JSON structure:
 To use our demostand you need to send this JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
 
 ##### Example of Signature Generation
-Here is an example of how to generate a signature for this JSON. For this example your `tenantId` is `10000`, `userExternalId` is `U12` and, `secret` is `hollywood`. 
+Here is an example of how to generate a signature for this JSON. For this example your `tenantId` is `10000`, `userExternalId` is `U12`, and `secret` is `hollywood`. 
 
 You need to calculate the value of `BASE64[SHA256('10000U12hollywood')]`.  This would be `2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks=`. 
 
@@ -107,9 +107,10 @@ That will show the Okay Application to the end-user.  After they finish the flow
 _Note_ that this result just informs you whether an end-user clicked Ok or Cancel, this is not the Okay service result.
 
 ## 5. Add Link User Callback to Your Server
-When an end-user clicks Ok or Cancel in the Okay Application the result is sent to Okay service that links the user device with your user identifier. So in order to understand if the Okay service accomplished linking your server need to wait for Link User Callback.
+When an end-user clicks Ok or Cancel in the Okay Application, the result is sent to the Okay service that links the user device with your identifier for the user. So in order to understand if the Okay service accomplished linking your server, you need to wait for the Link User Callback.
 
-The Okay service sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
+The Okay service sends all callbacks to the URL that you set in the _Callback_ field on the second step. 
+The data is sent in this JSON format using HTTP `POST` method:
 ```
 {
     "status": {
@@ -121,7 +122,8 @@ The Okay service sends all callbacks to URL that you set in _Callback_ field on 
     "signature": BASE64[SHA256(userExternalId | status | type | secret)]
 }
 ```
-To avoid attacks make sure you check received signature. For example, if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101` and `secret` is `madonna` you need to calculate the value of `BASE64[SHA256('169UERROR101madonna')]`. This would be `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
+To avoid attacks, make sure you check the received signature. 
+_Example:_ if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101`, and `secret` is `madonna`, you will need to calculate the value of `BASE64[SHA256('169UERROR101madonna')]`. This would be `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
 
 At this point the user linking scenario is finished.
 
