@@ -52,7 +52,7 @@ It uses the following JSON structure:
 To use our demostand you need to send this JSON to `https://demostand.okaythis.com/gateway/link` using `POST`.
 
 ##### Example of Signature Generation
-Here is an example of how to generate a signature for this JSON. For this example your `tenantId` is `10000`, `userExternalId` is `U12` and `secret` is `hollywood`. 
+Here is an example of how to generate a signature for this JSON. For this example your `tenantId` is `10000`, `userExternalId` is `U12` and, `secret` is `hollywood`. 
 
 You need to calculate the value of `BASE64[SHA256('10000U12hollywood')]`.  This would be `2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks=`. 
 
@@ -95,13 +95,16 @@ To proceed with _linking workflow_ switch to mobile application development.
 ## 4. Add Link User Workflow to Your Mobile Application
 
 #### Install Okay Application
-First install Okay application on your device: [Android](https://play.google.com/store/apps/details?id=com.protectoria.okaythis), [iOS](https://apps.apple.com/us/app/okay-this/id1445714228).
-Start it and wait until application is initialized. At start-up application will be registered at the Okay service. No other actions with this application is needed.
+First install the Okay Application on your device: 
+* [Android](https://play.google.com/store/apps/details?id=com.protectoria.okaythis) 
+* [iOS](https://apps.apple.com/us/app/okay-this/id1445714228)
+
+Start it and wait until application is initialised. At start-up, the application will be registered on the Okay service. No other actions with this application is needed.
 
 #### Call Okay Application
-In your application call Okay application and pass `linkingCode` that you received in previous step, your service name that will be displayed on the screen and your `tenantId`.
-That will show Okay application to the end-user and after they finish the flow the application will return the result back to your application.
-_Note_ that this result just informs you whether an end-user clicked Ok or Cancel but not the Okay service result.
+In your application call the Okay Application and pass the `linkingCode`, your service display, and your `tenantId`.
+That will show the Okay Application to the end-user.  After they finish the flow, the application will return the result back to your application.
+_Note_ that this result just informs you whether an end-user clicked Ok or Cancel, this is not the Okay service result.
 
 ## 5. Add Link User Callback to Your Server
 When an end-user clicks Ok or Cancel in the Okay Application the result is sent to Okay service that links the user device with your user identifier. So in order to understand if the Okay service accomplished linking your server need to wait for Link User Callback.
