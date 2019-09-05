@@ -10,6 +10,6 @@ To use the Okay service, your service must be registered. If you're not register
 After that, follow [this chapter from the same guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide#know-your-tenant-id) to obtain your Tenant Id.
 
 #### Know Your Secret
-Secret is used to sign requests to the Okay service. You have entered the secret [on this step of the guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide#2-set-your-settings).
+The secret is used to sign requests to the Okay service. You have entered the secret [on this step of the guide](/Okaythis/okay-example/wiki/Step-by-Step-Guide#2-set-your-settings).
 
 ## 1. Add Link User Workflow to Your Server 
