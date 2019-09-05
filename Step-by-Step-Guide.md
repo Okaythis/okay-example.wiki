@@ -34,14 +34,14 @@ Your back-end will need to be able to send [requests](/Okaythis/okay-example/wik
 * [ServerAuthCheckUserRequest](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorisation-status) - Requests to check an authorisation status.
 
 #### Provide a Unique Value Generator
-Your server need to generate and store a **unique** identifier for every end-user in order to differentiate between all your users. You can use any ASCII symbols to compose this value, for example a UUID or a primary key in your database. Use this value in all requests instead of `"user unique identifier"` in the examples below.
+Your server needs to generate and store a **unique** identifier for every end-user in order to differentiate between them. You can use any ASCII symbols to compose this value.  A UUID or a primary key from your database can be used for example. Use this value in all requests instead of `"user unique identifier"` in the examples below.
 
 #### Create Link User Trigger
-User Linking is required to allow your server send requests to the users using the Okay service.
+User Linking is required to allow your server to send requests to users using the Okay service.
 
-When a user wants to add your service to the Okay Application you need to send the `ServerLinkUserRequest`.
+When a user wants to add your service to the Okay Application you will need to send the `ServerLinkUserRequest`.
 
-It has the following JSON structure
+It uses the following JSON structure:
 ```
 {
     "tenantId": <your tenant id>,
