@@ -1,6 +1,6 @@
-As we use bintray to distribute artifacts use the following settings to add dependencies in your project.
+While using bintray to distribute artifacts, use the following settings to add dependencies in your project.
 
-Firstly add bintray repository to `repositories` section in `pom.xml`:
+Firstly, add the bintray repository to the `repositories` section in `pom.xml`:
 ```xml
 <repositories>
     <repository>
@@ -14,7 +14,7 @@ Firstly add bintray repository to `repositories` section in `pom.xml`:
 </repositories>
 ```
 
-Then add `multi-tenant-gateway-client` dependency:
+Then add the `multi-tenant-gateway-client` dependency:
 ```xml
 <dependency>
     <groupId>com.protectoria.pss</groupId>
