@@ -124,7 +124,7 @@ The data is sent in this JSON format using HTTP `POST` method:
 ```
 To avoid attacks, make sure you check the received signature. 
 
-_Example:_ if `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101`, and `secret` is `madonna`, you will need to calculate the value of `BASE64[SHA256('169UERROR101madonna')]`. This would be `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
+_Example:_ If `userExternalId` is `169U`, `status` is `ERROR`, `type` is always `101`, and `secret` is `madonna`, you will need to calculate the value of `BASE64[SHA256('169UERROR101madonna')]`. This would be `7KqaxVN8vdS3VcJ4q83kQVP2wnzqoN+peI4ORXj7QP8=`.
 
 At this point the user linking scenario is finished.
 
@@ -147,6 +147,7 @@ All options of _type_ are listed on the [Session Types](/Okaythis/okay-example/w
 The _authParams_ contains text which an end-user see when request is received. 
 
 Next generate a signature.
+
 _Example:_ If `tenantId` is 12000, `userExternalId` is `AATFR7851`, `type` is `101` (simple scenario with OK/Cancel buttons), `guiText` is `Have you requested authorization request?`, `guiHeader` is `Secure Service Request`, and `secret` is `password`, you will need to calculate the value of `BASE64[SHA256('12000AATFR7851Secure Service RequestHave you requested authorization request?101password')]`. This would be `BBtE0ixMwgVZ2U0XZCBGpGffwfQgu4S0ler0Ia2kwHQ=`.
 
 Now create a JSON with your data. In our example the result is:
@@ -164,7 +165,7 @@ Now create a JSON with your data. In our example the result is:
 ```
 
 To use our demostand, you need to send that JSON to `https://demostand.okaythis.com/gateway/auth` using HTTP `POST` method and the `Content-Type` header.
-When your request is correct you'll get a response with the following body:
+If your request is correct, you'll get a response with the following body:
 ```
 {
     "status": {
@@ -176,15 +177,15 @@ When your request is correct you'll get a response with the following body:
 ```
 `sessionExternalId` can be used later to check status of this request.
 
-## 7. Add Authorize User Action Workflow to Mobile Application
+## 7. Add Authorize User Action Workflow to the Mobile Application
 In this scenario the Okay Application handles requests form the Okay service. No implementation is required.
 
-The end-user just follows instructions on mobile phone.
+The end-user just follows instructions on their mobile phone.
 
 ## 8. Add Authorize User Callback to Your Server
-When an end-user accomplishes flow in the Okay Application the result is sent to the Okay service that transforms data and sends to your server. In order to receive the end-user answer your server must wait for Authorization Callback.
+When an end-user accomplishes flow in the Okay Application, the result is sent to the Okay service, in-which transforms the data and sends to your server. In order to receive the end-user's answer, your server must wait for the Authorization Callback.
 
-The Okay service sends all callbacks to URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
+The Okay service sends all callbacks to the URL that you set in _Callback_ field on the second step. The data is sent in JSON format using HTTP `POST` method. The structure of the callback is the following:
 ```
 {
     "status": {
@@ -203,15 +204,15 @@ The Okay service sends all callbacks to URL that you set in _Callback_ field on 
 ```
 To avoid attacks make sure you check received signature.
 
-Callbacks of this type contains an end-user answer in _authResult_ field. _dataType_ describes the type of data encrypted in the _data_ field. Navigate to [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to see all available values for the _dataType_.
+Callbacks of this type contains an end-user answer in the _authResult_ field. _dataType_ describes the type of data encrypted in the _data_ field. Navigate to [AuthData Types](/Okaythis/okay-example/wiki/AuthData-Types) page to see all available values for the _dataType_.
 
-At this point the transaction is finished and your server has information that an end-user sent.
+At this point the transaction is finished and your server has the information that an end-user has sent.
 
 ## 9. Additional Information
 
-There additional request type that allows your server to check transaction status at the time of its execution. See 
+There are additional request types that allows your server to check transaction status at the time of execution. See 
 [this page](/Okaythis/okay-example/wiki/Okay-Server-Integration#check-authentication-authorization-status) for more details.
 
-To support cases when an end-user removes your service from their list add [Unlink User Callback](/Okaythis/okay-example/wiki/Okay-Server-Integration#unlink-user-callback) support.
+To support cases when an end-user removes your service from their list, add [Unlink User Callback](/Okaythis/okay-example/wiki/Okay-Server-Integration#unlink-user-callback) support.
 
-If you want to use the SDK instead of the Okay app you can look at our guide.
+If you want to use the SDK instead of the Okay app, you can look at our guide.
