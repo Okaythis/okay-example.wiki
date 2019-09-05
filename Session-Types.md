@@ -1,4 +1,4 @@
-The following types sessions (transactions) might be requested:
+These are all the session types (transactions) that can be requested:
 
 |Code|Value|Description|
 |----|-----|-----------|
