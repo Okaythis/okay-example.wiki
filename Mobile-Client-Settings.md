@@ -1,4 +1,4 @@
-To use Okay SDK you need **installationId** and **pubPss** key. They are issued for every version. 
+To use the Okay SDK, you need **installationId** and **pubPss** key. They are issued for every version. 
 
 |PSMP Version|Platform|Installation|
 |---|---|---|
@@ -7,7 +7,7 @@ To use Okay SDK you need **installationId** and **pubPss** key. They are issued 
 
 ## Public PSS Keys
 
-Note: keys are encoded in PKCS#1 format.
+Note: Keys are encoded in PKCS#1 format.
 
 ### Installation 9980
 ```
