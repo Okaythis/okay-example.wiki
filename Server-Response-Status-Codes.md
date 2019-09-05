@@ -1,4 +1,4 @@
-Every response and callback form the Okay service contains _status_:
+Every response and callback from the Okay service contains _status_:
 ```js
 "status": {
     "code": <status code>,
