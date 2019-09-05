@@ -67,7 +67,7 @@ After that create a JSON with your data. In our example the result is:
 }
 ```
 
-Send the JSON to the Okay service using the `POST` method. Do not forget to add the `Content-Type` header:
+Send the JSON to the Okay service using the `POST` method and the `Content-Type` header:
 ```
 POST https://demostand.okaythis.com/gateway/link
 Content-Type: application/json
@@ -77,7 +77,7 @@ Content-Type: application/json
     "signature": "2ZCK7nx/Gz2qvFlo/vPLk1H37H6g/IobIOgEJAOvQks="
 }
 ```
-When your request is correct you'll get a response with the following body:
+If your request is correct, you'll get a response with the following body:
 ```
 {
     "status": {
