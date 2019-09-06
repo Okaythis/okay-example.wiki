@@ -10,12 +10,12 @@ You do not have to provide an end users web interface. For example, you might wa
 
 #### What is a "sessionExternalId"?
 `sessionExternalId` is an unique identifier of an action that must be authorized before being performed.
-Your server receives it when makes an `ServerAuthUserRequest`. On this request the Okay service starts a transaction  (aka session) with that identifier. It should be preserved at least until the callback is received or session is expired. A callback for authorization contains `sessionExternalId` that you will use to determine what action this callback relates to.
+Your server receives it when it makes an `ServerAuthUserRequest`. On this request the Okay service starts a transaction  (aka session) with that identifier. It should be preserved at least until the callback is received or the session is expired. A callback for authorization contains a `sessionExternalId` that you will use to determine what action this callback relates to.
 
 #### How do I know the session is expired?
-Your service can send `ServerAuthCheckUserRequest` with `sessionExternalId` to check status of a transaction (session). The Okay service will respond with the `ServerAuthCheckUserResponse` that contains `status` field. The status `{code: 0, message: "Timeout"}` indicates that session is expired.
+Your service can send `ServerAuthCheckUserRequest` with `sessionExternalId` to check the status of a transaction (session). The Okay service will respond with the `ServerAuthCheckUserResponse` that contains the `status` field. The status `{code: 0, message: "Timeout"}` indicates that this session has expired.
 
 #### What is integrity settings?
-On every transaction the Okay SDK collects some information about mobile phone state that might distort details of the transaction that end user accepts. These are overlays (they might pop-up in front of the application screen and hide protected data, for example, amount of money in payments), secure storage break-in, watermark, etc. This checks are sent to the Okay service to check the integrity of a transaction. If a reset threshold set in your account settings is higher than detected integrity failures a transaction counts as authentic.
+On every transaction the Okay SDK collects some information about the mobile phone's state that might distort details of the transaction that the end user accepts. These are overlays (they might pop-up in front of the application screen and hide protected data, for example, amount of money in payments), secure storage break-in, watermark, etc. These checks are sent to the Okay service to check the integrity of a transaction. If a reset threshold is set in your account settings is higher than detected integrity failures, the transaction counts as authentic.
 
-To change integrity settings select in the menu *Settings* -> *Integrity Settings* in the Okay Admin Panel.
+To change the integrity settings, select *Settings* -> *Integrity Settings* in the Okay Admin Panel.
